@@ -36,7 +36,8 @@ class Store(context: Context) {
                 MarketLayout.valueOf(o.getString("layout")),
                 (0 until array.length()).map {
                     val item = array.getJSONObject(it)
-                    WatchItem(item.getString("name"), item.getLong("max"), item.optBoolean("enabled", true))
+                    WatchItem(item.getString("name"), item.getLong("max"), item.optBoolean("enabled", true),
+                        item.optString("enchants", ""))
                 },
                 o.optInt("intervalMs", 200)
             )
@@ -47,7 +48,7 @@ class Store(context: Context) {
 
     fun saveSettings(s: Settings) {
         val items = JSONArray()
-        s.items.forEach { items.put(JSONObject().put("name", it.name).put("max", it.maxPrice).put("enabled", it.enabled)) }
+        s.items.forEach { items.put(JSONObject().put("name", it.name).put("max", it.maxPrice).put("enabled", it.enabled).put("enchants", it.enchants)) }
         val o = JSONObject()
             .put("currency", s.currency)
             .put("budget", s.budget)

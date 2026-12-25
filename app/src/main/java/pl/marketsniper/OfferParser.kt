@@ -9,7 +9,13 @@ data class TextLine(val text: String, val left: Int, val top: Int, val right: In
     val centerY get() = (top + bottom) / 2
 }
 
-data class WatchItem(val name: String, val maxPrice: Long, val enabled: Boolean = true)
+data class WatchItem(
+    val name: String,
+    val maxPrice: Long,
+    val enabled: Boolean = true,
+    /** Wymagane enchanty po przecinku; "A/B" oznacza A albo B. Puste = bez filtra. */
+    val enchants: String = ""
+)
 
 /** Prostokąt w pikselach przeanalizowanego obrazu. */
 data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int)
@@ -96,7 +102,9 @@ object OfferParser {
             ) splitInline(line.text, watch) else null
             if (inline != null) {
                 inline.box = Box(line.left, line.top, line.right, line.bottom)
-                result += inline
+                val wanted = watch.first { it.name == inline.name }.enchants
+                val near = nearbyText(line, inline.box!!, lines, layout)
+                if (hasEnchants(near, wanted)) result += inline
                 continue
             }
             val item = watch.firstOrNull { normalize(it.name) == normalize(line.text) }
@@ -110,12 +118,33 @@ object OfferParser {
             } ?: continue
             prices.remove(best)
             val price = best.first
-            result += Offer(item.name, best.second).also {
-                it.box = Box(minOf(line.left, price.left), minOf(line.top, price.top),
-                    maxOf(line.right, price.right), maxOf(line.bottom, price.bottom))
-            }
+            val box = Box(minOf(line.left, price.left), minOf(line.top, price.top),
+                maxOf(line.right, price.right), maxOf(line.bottom, price.bottom))
+            if (!hasEnchants(nearbyText(line, box, lines, layout), item.enchants)) continue
+            result += Offer(item.name, best.second).also { it.box = box }
         }
         return result
+    }
+
+    /** Linie należące do tego samego wiersza (lista) albo kafelka. */
+    private fun nearbyText(name: TextLine, box: Box, lines: List<TextLine>, layout: MarketLayout): List<String> {
+        val h = name.height
+        return lines.filter { other ->
+            if (layout == MarketLayout.PRICE_RIGHT) {
+                kotlin.math.abs(other.centerY - name.centerY) <= h * 3 / 2
+            } else {
+                other.centerX in (box.left - h)..(box.right + h) &&
+                    other.centerY in (box.top - h * 3)..(box.bottom + h * 3)
+            }
+        }.map { it.text }
+    }
+
+    fun hasEnchants(texts: List<String>, wanted: String): Boolean {
+        val seen = texts.map { " ${normalize(it)} " }
+        return wanted.split(',').map { it.trim() }.filter { it.isNotEmpty() }.all { group ->
+            group.split('/').map { normalize(it) }.filter { it.isNotEmpty() }
+                .any { enchant -> seen.any { it.contains(" $enchant ") } }
+        }
     }
 
     private fun splitInline(text: String, watch: List<WatchItem>): Offer? {

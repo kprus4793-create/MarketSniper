@@ -51,6 +51,10 @@ Zablokowanie ekranu może zakończyć sesję.
 Po START zielona ramka wskazuje ofertę w limicie. Nie blokuje dotyku: stuknij w ofertę w grze.
 Po przewinięciu listy ramka może chwilę zostać w starym miejscu, więc sprawdź cenę przed zakupem.
 
+## Enchanty
+Wpisz je przy przedmiocie dokładnie tak, jak pokazuje gra. Przecinek: wymagane wszystkie.
+Ukośnik: wystarczy jeden (Luck/Fortune). Działa tylko, gdy enchanty widać na liście ofert.
+
 ## Test OCR
 Gdy aplikacja nie widzi ofert: otwórz market, w nakładce naciśnij "Test OCR",
 potem w aplikacji "Kopiuj wynik testu OCR" i wklej wynik do czatu.

@@ -71,6 +71,18 @@ class ParserTest {
         assertEquals(Box(0, 0, 100, 50), offers.single().box)
     }
 
+    @Test fun enchants() {
+        val lines = listOf(line("Sword", 0, 0), line("Sharpness IV", 0, 25), line("90", 0, 50),
+            line("Sword", 400, 0), line("Sharpness V", 400, 25), line("Luck", 400, 45), line("95", 400, 65))
+        fun find(e: String) = OfferParser.findOffers(lines, listOf(WatchItem("Sword", 100, enchants = e)),
+            MarketLayout.PRICE_BELOW).map { it.price }
+        assertEquals(listOf(95L), find("Sharpness V"))
+        assertEquals(listOf(95L), find("luck, sharpness v"))
+        assertEquals(listOf(90L, 95L), find("Sharpness IV/Sharpness V"))
+        assertEquals(listOf(90L, 95L), find(""))
+        assertTrue(find("Fire").isEmpty())
+    }
+
     @Test fun tracker() {
         val t = OfferTracker(1000)
         val a = Offer("Sword", 90)

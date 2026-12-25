@@ -106,7 +106,9 @@ class MainActivity : Activity() {
         }
         // Ta sama nazwa nadpisuje limit (edycja).
         items.removeAll { OfferParser.normalize(it.name) == OfferParser.normalize(name) }
-        items.add(WatchItem(name, price))
+        val enchants = findViewById<EditText>(R.id.inEnchants)
+        items.add(WatchItem(name, price, enchants = enchants.text.toString().trim()))
+        enchants.text.clear()
         nameField.text.clear()
         findViewById<EditText>(R.id.inPrice).text.clear()
         showItems()
@@ -135,13 +137,15 @@ class MainActivity : Activity() {
         val list = findViewById<LinearLayout>(R.id.listItems)
         list.removeAllViews()
         items.forEach { item ->
-            val view = row("${item.name}  ≤ ${item.maxPrice}", getString(R.string.remove), {
+            val view = row("${item.name}  ≤ ${item.maxPrice}" +
+                if (item.enchants.isEmpty()) "" else "\n✨ ${item.enchants}", getString(R.string.remove), {
                 items.remove(item)
                 showItems()
                 save()
             }) {
                 findViewById<EditText>(R.id.inName).setText(item.name)
                 findViewById<EditText>(R.id.inPrice).setText(item.maxPrice.toString())
+                findViewById<EditText>(R.id.inEnchants).setText(item.enchants)
             }
             // Przełącznik: przedmiot zostaje na liście, ale można go wyłączyć.
             val toggle = CheckBox(this)

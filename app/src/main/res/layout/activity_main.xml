@@ -23,6 +23,7 @@
 <LinearLayout android:id="@+id/listItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
 <EditText android:id="@+id/inName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:hint="@string/item_name"/>
 <EditText android:id="@+id/inPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15" android:hint="@string/item_price"/>
+<EditText android:id="@+id/inEnchants" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:hint="@string/item_enchants"/>
 <Button android:id="@+id/btnAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/add"/>
 <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/save"/>
 </LinearLayout>
