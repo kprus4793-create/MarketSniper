@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Market Sniper</string>
+    <string name="currency">Posiadana waluta</string>
+    <string name="budget">Budżet na zakupy</string>
+    <string name="max_detections">Maks. liczba okazji na sesję</string>
+    <string name="layout_label">Gdzie w markecie stoi cena?</string>
+    <string-array name="layouts">
+        <item>Po prawej od nazwy (lista)</item>
+        <item>Pod nazwą (kafelki)</item>
+        <item>Nad nazwą (kafelki)</item>
+    </string-array>
+    <string name="watchlist">Obserwowane przedmioty</string>
+    <string name="item_name">Nazwa dokładnie jak w grze</string>
+    <string name="item_price">Maks. cena</string>
+    <string name="add">Dodaj / zmień</string>
+    <string name="remove">Usuń</string>
+    <string name="save">Zapisz</string>
+    <string name="launch">Uruchom nakładkę</string>
+    <string name="stop_all">Zamknij nakładkę</string>
+    <string name="history">Wykryte oferty (od najnowszych)</string>
+    <string name="clear">Wyczyść historię</string>
+    <string name="bought">Kupione</string>
+    <string name="start">START</string>
+    <string name="stop">STOP</string>
+    <string name="region">Zaznacz market</string>
+    <string name="exit">Zakończ</string>
+    <string name="minimize">—</string>
+    <string name="bubble">🎯</string>
+    <string name="select_region_hint">Przeciągnij po liście ofert</string>
+    <string name="region_saved">Obszar zapisany</string>
+    <string name="budget_line">Budżet: %1$d • Waluta: %2$d</string>
+    <string name="no_offers">Brak okazji</string>
+    <string name="status_stopped">Zatrzymane</string>
+    <string name="status_running">Monitoruję…</string>
+    <string name="status_scan">Monitoruję • linii OCR: %1$d • okazji: %2$d</string>
+    <string name="limit_reached">Osiągnięto limit okazji</string>
+    <string name="no_items">Dodaj przedmioty w aplikacji</string>
+    <string name="no_budget">Ustaw walutę i budżet</string>
+    <string name="no_region">Najpierw zaznacz market (dla tej orientacji)</string>
+    <string name="error">Błąd: %1$s</string>
+    <string name="saved">Zapisano</string>
+    <string name="invalid_numbers">Sprawdź liczby (okazje: 1–1000, odstęp: 100–5000 ms)</string>
+    <string name="invalid_item">Podaj nazwę i cenę większą od zera</string>
+    <string name="grant_overlay">Włącz wyświetlanie nad innymi aplikacjami i wróć</string>
+    <string name="capture_denied">Bez zgody na przechwytywanie ekranu monitoring nie działa</string>
+    <string name="channel_service">Działanie nakładki</string>
+    <string name="channel_offers">Okazje</string>
+    <string name="service_running">Nakładka jest aktywna</string>
+    <string name="offer_title">Okazja: %1$s</string>
+    <string name="offer_text">Cena: %1$d (%2$d%% poniżej limitu). Sprawdź w grze.</string>
+    <string name="offer_toast">Okazja: %1$s za %2$d</string>
+    <string name="interval">Skanuj co (milisekundy, 100–5000)</string>
+    <string name="test">Test OCR</string>
+    <string name="test_result">Test: linii %1$d, ofert %2$d</string>
+    <string name="diag">Kopiuj wynik testu OCR</string>
+    <string name="export">Eksportuj historię</string>
+    <string name="no_diag">Najpierw użyj „Test OCR” w nakładce</string>
+    <string name="copied">Skopiowano</string>
+    <string name="section_budget">Budżet i skanowanie</string>
+    <string name="bubble_offer">🎯 %1$s: %2$d</string>
+</resources>

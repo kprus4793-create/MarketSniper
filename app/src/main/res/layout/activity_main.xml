@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="30sp" android:textStyle="bold" android:textColor="@color/accent"/>
+<Button android:id="@+id/btnLaunch" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#1F7A4C" android:textColor="@color/text" android:text="@string/launch"/>
+<Button android:id="@+id/btnStopAll" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/stop_all"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="14dp" android:orientation="vertical" android:background="@drawable/bg_card">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/section_budget" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/currency" android:textColor="@color/muted"/>
+<EditText android:id="@+id/inCurrency" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/budget" android:textColor="@color/muted"/>
+<EditText android:id="@+id/inBudget" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/max_detections" android:textColor="@color/muted"/>
+<EditText android:id="@+id/inMaxDetections" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/interval" android:textColor="@color/muted"/>
+<EditText android:id="@+id/inInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/layout_label" android:textColor="@color/muted"/>
+<Spinner android:id="@+id/spinLayout" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="14dp" android:orientation="vertical" android:background="@drawable/bg_card">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/watchlist" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text"/>
+<LinearLayout android:id="@+id/listItems" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+<EditText android:id="@+id/inName" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:hint="@string/item_name"/>
+<EditText android:id="@+id/inPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15" android:hint="@string/item_price"/>
+<Button android:id="@+id/btnAdd" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/add"/>
+<Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/save"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:padding="14dp" android:orientation="vertical" android:background="@drawable/bg_card">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/history" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text"/>
+<LinearLayout android:id="@+id/listHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+<Button android:id="@+id/btnExport" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/export"/>
+<Button android:id="@+id/btnDiag" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/diag"/>
+<Button android:id="@+id/btnClear" android:layout_width="match_parent" android:layout_height="wrap_content" android:backgroundTint="#2C3342" android:textColor="@color/text" android:text="@string/clear"/>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
