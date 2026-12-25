@@ -83,6 +83,19 @@ class ParserTest {
         assertTrue(find("Fire").isEmpty())
     }
 
+    @Test fun balance() {
+        val b = BalanceTracker(2)
+        fun read(t: String) = b.update(listOf(t))
+        assertNull(read("1 000"))
+        assertEquals(BalanceTracker.Change(1000, 0), read("1 000"))
+        assertNull(read("700"))
+        assertEquals(BalanceTracker.Change(700, 300), read("700"))
+        assertNull(read("1.2M"))
+        assertNull(read("1.2M"))
+        assertNull(read("900"))
+        assertEquals(BalanceTracker.Change(900, 0), read("900"))
+    }
+
     @Test fun tracker() {
         val t = OfferTracker(1000)
         val a = Offer("Sword", 90)

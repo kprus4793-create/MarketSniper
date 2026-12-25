@@ -55,6 +55,11 @@ Po przewinięciu listy ramka może chwilę zostać w starym miejscu, więc spraw
 Wpisz je przy przedmiocie dokładnie tak, jak pokazuje gra. Przecinek: wymagane wszystkie.
 Ukośnik: wystarczy jeden (Luck/Fortune). Działa tylko, gdy enchanty widać na liście ofert.
 
+## Automatyczne saldo
+W nakładce "Zaznacz saldo" i obejmij samą liczbę. Po 3 zgodnych odczytach waluta się aktualizuje,
+a wydana kwota schodzi z budżetu (nie trzeba klikać "Kupione"; nie klikaj, bo odejmie dwa razy).
+Działa tylko z pełną liczbą (nie 1.2M). Wydatki poza marketem też się liczą.
+
 ## Test OCR
 Gdy aplikacja nie widzi ofert: otwórz market, w nakładce naciśnij "Test OCR",
 potem w aplikacji "Kopiuj wynik testu OCR" i wklej wynik do czatu.

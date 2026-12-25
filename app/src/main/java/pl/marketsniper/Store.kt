@@ -10,7 +10,9 @@ data class Settings(
     val maxDetections: Int = 20,
     val layout: MarketLayout = MarketLayout.PRICE_BELOW,
     val items: List<WatchItem> = emptyList(),
-    val intervalMs: Int = 200
+    val intervalMs: Int = 200,
+    /** Po ilu sekundach bez zmian przypomnieć o odświeżeniu; 0 = wyłączone. */
+    val staleSec: Int = 0
 ) {
     /** Kwota, której oferta nie może przekroczyć. */
     val available get() = minOf(currency, budget)
@@ -39,7 +41,8 @@ class Store(context: Context) {
                     WatchItem(item.getString("name"), item.getLong("max"), item.optBoolean("enabled", true),
                         item.optString("enchants", ""))
                 },
-                o.optInt("intervalMs", 200)
+                o.optInt("intervalMs", 200),
+                o.optInt("stale", 0)
             )
         } catch (e: Exception) {
             Settings()
@@ -56,6 +59,7 @@ class Store(context: Context) {
             .put("layout", s.layout.name)
             .put("items", items)
             .put("intervalMs", s.intervalMs)
+            .put("stale", s.staleSec)
         prefs.edit().putString("settings", o.toString()).apply()
     }
 
@@ -95,12 +99,24 @@ class Store(context: Context) {
         val history = loadHistory()
         val hit = history.firstOrNull { it.id == id && !it.bought } ?: return
         saveHistory(history.map { if (it.id == id) it.copy(bought = true) else it })
+        // Przy automatycznym saldzie kwota schodzi z odczytu ekranu, nie drugi raz tutaj.
+        if (loadBalanceRegion(true) != null || loadBalanceRegion(false) != null) return
         val s = loadSettings()
         saveSettings(s.copy(
             currency = (s.currency - hit.price).coerceAtLeast(0),
             budget = (s.budget - hit.price).coerceAtLeast(0)
         ))
     }
+
+    /** Saldo odczytane z gry: aktualizuje walutę, a wydaną kwotę odejmuje od budżetu. */
+    fun applyBalance(change: BalanceTracker.Change) {
+        val s = loadSettings()
+        saveSettings(s.copy(currency = change.balance, budget = (s.budget - change.spent).coerceAtLeast(0)))
+    }
+
+    fun loadBalanceRegion(landscape: Boolean) = loadRegion(landscape, "balance")
+
+    fun saveBalanceRegion(landscape: Boolean, r: Region) = saveRegion(landscape, r, "balance")
 
     fun clearHistory() = prefs.edit().remove("history").apply()
 
@@ -110,11 +126,11 @@ class Store(context: Context) {
         set(value) = prefs.edit().putString("diag", value).apply()
 
     // Osobny obszar dla pionu i poziomu.
-    fun loadRegion(landscape: Boolean): Region? {
-        val parts = prefs.getString("region_$landscape", null)?.split(";")?.mapNotNull { it.toFloatOrNull() }
+    fun loadRegion(landscape: Boolean, kind: String = "region"): Region? {
+        val parts = prefs.getString("${kind}_$landscape", null)?.split(";")?.mapNotNull { it.toFloatOrNull() }
         return if (parts?.size == 4) Region(parts[0], parts[1], parts[2], parts[3]) else null
     }
 
-    fun saveRegion(landscape: Boolean, r: Region) =
-        prefs.edit().putString("region_$landscape", "${r.left};${r.top};${r.right};${r.bottom}").apply()
+    fun saveRegion(landscape: Boolean, r: Region, kind: String = "region") =
+        prefs.edit().putString("${kind}_$landscape", "${r.left};${r.top};${r.right};${r.bottom}").apply()
 }

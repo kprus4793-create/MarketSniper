@@ -53,6 +53,7 @@ class OverlayController(
         panel.findViewById<View>(R.id.btnStop).setOnClickListener { onStop() }
         panel.findViewById<View>(R.id.btnRegion).setOnClickListener { selectRegion() }
         panel.findViewById<View>(R.id.btnTest).setOnClickListener { onTest() }
+        panel.findViewById<View>(R.id.btnBalance).setOnClickListener { selectRegion(balance = true) }
         panel.findViewById<View>(R.id.btnExit).setOnClickListener { onExit() }
         windows.addView(bubble, bubbleParams)
     }
@@ -81,9 +82,10 @@ class OverlayController(
         clearFrames()
         shownBoxes = boxes
         val pad = (12 * context.resources.displayMetrics.density).toInt()
-        boxes.forEach { box ->
+        boxes.forEachIndexed { index, box ->
             val view = View(context)
-            view.setBackgroundResource(R.drawable.bg_highlight)
+            // Pierwsza ramka (największy rabat) jest złota.
+            view.setBackgroundResource(if (index == 0) R.drawable.bg_highlight_best else R.drawable.bg_highlight)
             val p = params(box.left - pad, box.top - pad).apply {
                 width = box.width() + 2 * pad
                 height = box.height() + 2 * pad
@@ -143,18 +145,20 @@ class OverlayController(
         Rect(position[0], position[1], position[0] + it.width, position[1] + it.height)
     }
 
-    fun selectRegion() {
+    fun selectRegion(balance: Boolean = false) {
         if (isSelecting) return
         onStop()
         clearFrames()
         remove(panel)
         remove(bubble)
         val metrics = screenMetrics(context)
-        val view = RegionSelectorView(context, metrics.widthPixels, metrics.heightPixels) { region ->
+        val view = RegionSelectorView(context, metrics.widthPixels, metrics.heightPixels,
+            if (balance) R.string.select_balance_hint else R.string.select_region_hint) { region ->
             selector?.let { remove(it) }
             selector = null
             if (region != null) {
-                store.saveRegion(metrics.widthPixels > metrics.heightPixels, region)
+                val landscape = metrics.widthPixels > metrics.heightPixels
+                if (balance) store.saveBalanceRegion(landscape, region) else store.saveRegion(landscape, region)
                 status = context.getString(R.string.region_saved)
             }
             openPanel()

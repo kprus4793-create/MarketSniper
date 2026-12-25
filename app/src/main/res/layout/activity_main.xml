@@ -15,6 +15,8 @@
 <EditText android:id="@+id/inMaxDetections" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/interval" android:textColor="@color/muted"/>
 <EditText android:id="@+id/inInterval" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="15"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/stale_label" android:textColor="@color/muted"/>
+<EditText android:id="@+id/inStale" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="3"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:text="@string/layout_label" android:textColor="@color/muted"/>
 <Spinner android:id="@+id/spinLayout" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 </LinearLayout>

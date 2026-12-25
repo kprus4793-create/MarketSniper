@@ -39,6 +39,11 @@ class SniperService : Service() {
     private var detections = 0
     private var session = 0
     private var destroyed = false
+    private var balance = BalanceTracker()
+    private var balanceBusy = false
+    private var lastList = ""
+    private var lastChange = 0L
+    private var reminded = false
     private var intervalMs = 200L
 
     private val tick = object : Runnable {
@@ -129,6 +134,9 @@ class SniperService : Service() {
             return
         }
         tracker.reset()
+        balance = BalanceTracker()
+        lastList = ""
+        reminded = false
         detections = 0
         session++
         monitoring = true
@@ -205,6 +213,7 @@ class SniperService : Service() {
         // Drobny tekst: powiększenie poprawia odczyt.
         if (w < 700 && h < 1200) crop = Bitmap.createScaledBitmap(crop, w * 2, h * 2, true)
 
+        if (!test) readBalance(frame, m.widthPixels > m.heightPixels)
         // Do przeliczenia współrzędnych z powiększonego wycinka na ekran.
         val scale = crop.width.toFloat() / w
         busy = true
@@ -219,6 +228,43 @@ class SniperService : Service() {
             .addOnCompleteListener { busy = false }
     }
 
+    private fun readBalance(frame: Bitmap, landscape: Boolean) {
+        if (balanceBusy) return
+        val region = store.loadBalanceRegion(landscape) ?: return
+        val x = (region.left * frame.width).toInt().coerceIn(0, frame.width - 1)
+        val y = (region.top * frame.height).toInt().coerceIn(0, frame.height - 1)
+        val w = ((region.right - region.left) * frame.width).toInt().coerceIn(1, frame.width - x)
+        val h = ((region.bottom - region.top) * frame.height).toInt().coerceIn(1, frame.height - y)
+        var crop = Bitmap.createBitmap(frame, x, y, w, h)
+        // ML Kit potrzebuje odpowiednio dużych liter.
+        if (h < 96) crop = Bitmap.createScaledBitmap(crop, w * 96 / h, 96, true)
+        val started = session
+        val current = balance
+        balanceBusy = true
+        recognizer.process(InputImage.fromBitmap(crop, 0))
+            .addOnSuccessListener { text ->
+                if (monitoring && started == session) {
+                    current.update(toLines(text).map { it.text })?.let {
+                        store.applyBalance(it)
+                        overlay?.refresh()
+                    }
+                }
+            }
+            .addOnCompleteListener { balanceBusy = false }
+    }
+
+    /** Lista bez zmian przez ustawiony czas: jedno krótkie przypomnienie. */
+    private fun isStale(lines: List<TextLine>, staleSec: Int): Boolean {
+        val now = System.currentTimeMillis()
+        val list = lines.joinToString("|") { it.text }
+        if (list != lastList) {
+            lastList = list
+            lastChange = now
+            reminded = false
+        }
+        return staleSec > 0 && now - lastChange >= staleSec * 1000L
+    }
+
     private fun handle(text: Text, originX: Int, originY: Int, scale: Float) {
         if (destroyed) return
         val lines = toLines(text)
@@ -227,7 +273,10 @@ class SniperService : Service() {
             val item = settings.items.first { it.name == offer.name }
             offer.price <= item.maxPrice && offer.price <= settings.available
         }
-        val boxes = matching.mapNotNull { offer ->
+        val ranked = matching.sortedByDescending { offer ->
+            OfferParser.discountPercent(offer.price, settings.items.first { it.name == offer.name }.maxPrice)
+        }
+        val boxes = ranked.mapNotNull { offer ->
             offer.box?.let {
                 Rect(originX + (it.left / scale).toInt(), originY + (it.top / scale).toInt(),
                     originX + (it.right / scale).toInt(), originY + (it.bottom / scale).toInt())
@@ -255,7 +304,15 @@ class SniperService : Service() {
             overlay?.highlight(boxes, 8000)
             overlay?.setStatus(getString(R.string.limit_reached))
         } else {
-            overlay?.setStatus(getString(R.string.status_scan, lines.size, detections))
+            if (isStale(lines, settings.staleSec)) {
+                overlay?.setStatus(getString(R.string.stale))
+                if (!reminded) {
+                    reminded = true
+                    vibrate()
+                }
+            } else {
+                overlay?.setStatus(getString(R.string.status_scan, lines.size, detections))
+            }
         }
     }
 

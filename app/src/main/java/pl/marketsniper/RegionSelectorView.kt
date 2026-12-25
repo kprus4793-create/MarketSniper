@@ -15,6 +15,7 @@ class RegionSelectorView(
     context: Context,
     private val screenWidth: Int,
     private val screenHeight: Int,
+    private val hint: Int,
     private val onDone: (Region?) -> Unit
 ) : View(context) {
     private val border = Paint().apply { color = Color.GREEN; style = Paint.Style.STROKE; strokeWidth = 6f }
@@ -27,7 +28,7 @@ class RegionSelectorView(
     init { setBackgroundColor(0x88000000.toInt()) }
 
     override fun onDraw(canvas: Canvas) {
-        canvas.drawText(context.getString(R.string.select_region_hint), width / 2f, height * 0.12f, label)
+        canvas.drawText(context.getString(hint), width / 2f, height * 0.12f, label)
         canvas.drawRect(rect, border)
     }
 
@@ -44,7 +45,7 @@ class RegionSelectorView(
                 rect.offset(-offsetX, -offsetY)
                 invalidate()
                 if (event.action == MotionEvent.ACTION_UP) {
-                    val valid = rawRect.width() > 100 && rawRect.height() > 100
+                    val valid = rawRect.width() > 40 && rawRect.height() > 16
                     onDone(if (valid) Region(
                         (rawRect.left / screenWidth).coerceIn(0f, 1f),
                         (rawRect.top / screenHeight).coerceIn(0f, 1f),

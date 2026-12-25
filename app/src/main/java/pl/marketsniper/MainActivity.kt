@@ -67,6 +67,7 @@ class MainActivity : Activity() {
         findViewById<EditText>(R.id.inBudget).setText(s.budget.toString())
         findViewById<EditText>(R.id.inMaxDetections).setText(s.maxDetections.toString())
         findViewById<EditText>(R.id.inInterval).setText(s.intervalMs.toString())
+        findViewById<EditText>(R.id.inStale).setText(s.staleSec.toString())
         findViewById<Spinner>(R.id.spinLayout).setSelection(s.layout.ordinal)
         items.clear()
         items.addAll(s.items)
@@ -86,13 +87,14 @@ class MainActivity : Activity() {
         val budget = number(R.id.inBudget)
         val max = number(R.id.inMaxDetections)
         val interval = number(R.id.inInterval)
+        val stale = number(R.id.inStale)
         if (currency == null || budget == null || max == null || currency < 0 || budget < 0 ||
-            max !in 1L..1000L || interval == null || interval !in 100L..5000L) {
+            max !in 1L..1000L || interval == null || interval !in 100L..5000L || stale == null || stale !in 0L..600L) {
             toast(R.string.invalid_numbers)
             return false
         }
         val layout = MarketLayout.values()[findViewById<Spinner>(R.id.spinLayout).selectedItemPosition]
-        store.saveSettings(Settings(currency, budget, max.toInt(), layout, items.toList(), interval.toInt()))
+        store.saveSettings(Settings(currency, budget, max.toInt(), layout, items.toList(), interval.toInt(), stale.toInt()))
         return true
     }
 

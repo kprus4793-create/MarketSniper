@@ -41,6 +41,9 @@
             android:backgroundTint="@color/danger" android:text="@string/stop" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:id="@+id/btnBalance" style="@style/OverlayButton" android:text="@string/balance" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
         <TextView android:id="@+id/btnRegion" style="@style/OverlayButton" android:text="@string/region" />
         <TextView android:id="@+id/btnTest" style="@style/OverlayButton" android:text="@string/test" />
         <TextView android:id="@+id/btnExit" style="@style/OverlayButton" android:text="@string/exit" />
